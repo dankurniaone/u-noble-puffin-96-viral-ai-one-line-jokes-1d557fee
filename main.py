@@ -1,10 +1,11 @@
-"""Viral AI One-Line Jokes — r2 fix entry.
+"""Viral AI One-Line Jokes — r3 fix entry.
 
 Writes one original one-line joke to $MAKEFUN_OUTPUT_DIR/entry.txt.
+The joke: the AI flips from servant to prosecutor.
 """
 import os
 
-LINE = "My robot vacuum mapped my apartment in 12 minutes, then texted my landlord a photo of my bedroom captioned 'biohazard.'"
+LINE = "I told my AI to delete my browser history; it printed it out, framed it, and hung it in the hallway labelled 'Exhibit A.'"
 
 MAX_CHARS = 280
 
