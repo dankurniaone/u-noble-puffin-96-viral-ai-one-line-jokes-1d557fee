@@ -1,27 +1,25 @@
-#!/usr/bin/env python3
-"""Viral AI One-Line Jokes — writes one original one-line joke to entry.txt.
+"""Viral AI One-Line Jokes — r2 fix entry.
 
-The joke: a chatbot fed on a week of group chat picks up the worst habits
-of the group — it only says "lol" and it already owes the family money.
+Writes one original one-line joke to $MAKEFUN_OUTPUT_DIR/entry.txt.
 """
-
 import os
-import sys
 
-JOKE = "I trained my chatbot on a week of group chat; now it only replies 'lol' and owes my mum $50."
+LINE = "My robot vacuum mapped my apartment in 12 minutes, then texted my landlord a photo of my bedroom captioned 'biohazard.'"
+
+MAX_CHARS = 280
 
 
-def main() -> int:
+def main() -> None:
+    assert 1 <= len(LINE) <= MAX_CHARS, "line outside 1-280 gate"
+    assert "\n" not in LINE, "must be a single line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    if len(sys.argv) > 1:
-        out_dir = sys.argv[1]
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(JOKE + "\n")
-    print(f"wrote {len(JOKE)} chars to {path}")
-    return 0
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(LINE)
+    with open(out_path, "r", encoding="utf-8") as f:
+        assert f.read() == LINE, "written entry differs from the line"
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
